@@ -1,0 +1,48 @@
+name: ONE JUNUBI CI & Production Verification
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: TypeCheck, Tests, Build & Recovery Verification
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Secret hygiene check (block committed env/db files)
+        run: |
+          if git ls-files | grep -E '(^|/)\.env(\.|$)|\.db$|\.db-wal$|\.db-shm$' | grep -v '\.env\.example$'; then
+            echo "ERROR: Private environment or database files must not be committed to GitHub."
+            exit 1
+          fi
+          echo "OK: No private .env or database files tracked."
+
+      - name: TypeScript check
+        run: npm run lint
+
+      - name: Run unit & integration test suite
+        run: npx --yes tsx --test src/shared/*.test.ts src/server/*.test.ts
+
+      - name: Database migration & backup round-trip verification
+        run: npx --yes tsx scripts/verify-backup-and-db.ts
+
+      - name: Production Vite build
+        run: npm run build

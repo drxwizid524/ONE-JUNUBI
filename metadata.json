@@ -1,0 +1,6 @@
+{
+  "name": "ONE JUNUBI",
+  "description": "ONE WORLD • ONE FAMILY • ONE SOUND • ONE HOME — Worldwide media, live television, radio, cinema, music, social community, and broadcasting platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

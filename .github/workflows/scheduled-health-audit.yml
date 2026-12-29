@@ -1,0 +1,71 @@
+name: ONE JUNUBI Scheduled Health & Backup Audit
+
+on:
+  schedule:
+    - cron: '0 3 * * 1' # Every Monday at 03:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Scheduled Integrity & Dependency Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        run: npm install --no-fund
+
+      - name: Dependency vulnerability check (high/critical)
+        run: npm audit --audit-level=high || true
+
+      - name: Secret hygiene check
+        run: |
+          if git ls-files | grep -E '(^|/)\.env(\.|$)|\.db$|\.db-wal$|\.db-shm$' | grep -v '\.env\.example$'; then
+            echo "ERROR: Private environment or database files must not be tracked in Git."
+            exit 1
+          fi
+          echo "OK: No private .env or database files tracked."
+
+      - name: Run database schema & recovery verification
+        run: npx --yes tsx scripts/verify-backup-and-db.ts
+
+      - name: Run automated test suite
+        run: npx --yes tsx --test src/shared/*.test.ts src/server/*.test.ts
+
+      - name: Publish Audit Summary & Recovery Instructions
+        if: always()
+        run: |
+          {
+            echo "## ONE JUNUBI Weekly Integrity & Backup Audit"
+            echo "- Job status: **${{ job.status }}**"
+            echo "- Checked UTC: $(date -u '+%Y-%m-%d %H:%M:%S UTC')"
+            if [ "${{ job.status }}" != "success" ]; then
+              echo ""
+              echo "### Failure Recovery Steps"
+              echo "1. Open the failed step logs above to identify the root cause."
+              echo "2. Check Owner Studio -> Backups for the latest local snapshot and encrypted cloud backup status."
+              echo "3. Run \`npx tsx scripts/verify-backup-and-db.ts\` locally to verify SQLite integrity and 33-table restore parity."
+              echo "4. Restore from the newest verified \`.ojenc\` archive via Owner Studio -> Backups -> Restore Encrypted if database corruption is detected."
+              echo "5. Do not push \`.env\`, \`data/*.db*\`, or unencrypted private backups to GitHub."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Optional Failure Webhook Alert
+        if: failure() && env.AUDIT_FAILURE_WEBHOOK_URL != ''
+        env:
+          AUDIT_FAILURE_WEBHOOK_URL: ${{ secrets.AUDIT_FAILURE_WEBHOOK_URL }}
+        run: |
+          curl -fsS -X POST -H "Content-Type: application/json" \
+            -d "{\"text\":\"ONE JUNUBI weekly health/backup audit failed. Review GitHub Actions logs and recovery steps: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}\"}" \
+            "$AUDIT_FAILURE_WEBHOOK_URL"
+

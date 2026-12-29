@@ -1,0 +1,22 @@
+{
+  "packageType": "MSIX (Microsoft Store Packaged Web App)",
+  "identityName": "ONEJUNUBI.ONEJUNUBIWORLD",
+  "displayName": "ONE JUNUBI",
+  "publisherDisplayName": "ONE JUNUBI",
+  "version": "1.0.0.0",
+  "supportedOS": ["Windows 10 (19041+)", "Windows 11"],
+  "architectures": ["x64", "arm64"],
+  "startUrl": "https://REPLACE_WITH_PUBLISHED_PRODUCTION_DOMAIN/",
+  "privacyPolicyUrl": "https://REPLACE_WITH_PUBLISHED_PRODUCTION_DOMAIN/privacy.html",
+  "termsUrl": "https://REPLACE_WITH_PUBLISHED_PRODUCTION_DOMAIN/terms.html",
+  "icons": {
+    "square150": "/pwa-192x192.png",
+    "square44": "/pwa-192x192.png",
+    "storeLogo": "/pwa-512x512.png"
+  },
+  "ownerRequirements": [
+    "Microsoft Partner Center developer account & identity verification",
+    "Reserve app name 'ONE JUNUBI' in Partner Center",
+    "Generate signed .msixbundle via PWABuilder using the published HTTPS URL"
+  ]
+}

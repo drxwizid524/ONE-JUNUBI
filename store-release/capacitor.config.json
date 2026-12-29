@@ -1,0 +1,19 @@
+{
+  "appId": "com.onejunubi.world",
+  "appName": "ONE JUNUBI",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "iosScheme": "https",
+    "cleartext": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#0A0B0E",
+      "showSpinner": false
+    }
+  },
+  "_releaseNote": "Template configuration for Android/iOS hybrid native packaging. Requires owner developer accounts, Xcode (for iOS), Android SDK (for Android), and secure signing keys stored outside Git."
+}

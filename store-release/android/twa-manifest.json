@@ -1,0 +1,23 @@
+{
+  "packageId": "com.onejunubi.world",
+  "host": "REPLACE_WITH_PUBLISHED_PRODUCTION_DOMAIN",
+  "name": "ONE JUNUBI",
+  "launcherName": "ONE JUNUBI",
+  "display": "standalone",
+  "themeColor": "#0A0B0E",
+  "navigationColor": "#0A0B0E",
+  "backgroundColor": "#0A0B0E",
+  "enableNotifications": false,
+  "startUrl": "/",
+  "iconUrl": "https://REPLACE_WITH_PUBLISHED_PRODUCTION_DOMAIN/pwa-512x512.png",
+  "maskableIconUrl": "https://REPLACE_WITH_PUBLISHED_PRODUCTION_DOMAIN/pwa-maskable-512x512.png",
+  "splashScreenFadeOutDuration": 300,
+  "fallbackType": "customtabs",
+  "orientation": "default",
+  "webManifestUrl": "https://REPLACE_WITH_PUBLISHED_PRODUCTION_DOMAIN/manifest.webmanifest",
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "minSdkVersion": 24,
+  "targetSdkVersion": 35,
+  "_signingNote": "Do NOT commit signing keystore (.jks) to GitHub. Store Play App Signing SHA-256 fingerprint in /.well-known/assetlinks.json after enrolling in Google Play Console."
+}

@@ -1,0 +1,105 @@
+{
+  "appIdentity": {
+    "name": "ONE JUNUBI",
+    "fullName": "ONE JUNUBI WORLD",
+    "packageId": "com.onejunubi.world",
+    "version": "1.0.0",
+    "buildNumber": 1,
+    "defaultLanguage": "en",
+    "supportedLanguages": ["en", "ar"],
+    "sloganEn": "ONE WORLD • ONE FAMILY • ONE SOUND • ONE HOME",
+    "sloganAr": "عالم واحد • عائلة واحدة • صوت واحد • بيت واحد",
+    "operator": "ONE JUNUBI Worldwide Media Platform",
+    "headquarters": "Cairo, Egypt",
+    "supportEmail": "onejunubi.2020@gmail.com",
+    "supportPhone": "+20 114 948 3721",
+    "privacyPolicyPath": "/privacy.html",
+    "termsOfServicePath": "/terms.html"
+  },
+  "icons": {
+    "pwa192": "/pwa-192x192.png",
+    "pwa512": "/pwa-512x512.png",
+    "maskable512": "/pwa-maskable-512x512.png",
+    "appleTouch180": "/apple-touch-icon.png"
+  },
+  "storeListing": {
+    "categoryPrimary": "Entertainment",
+    "categorySecondary": "News & Magazines",
+    "shortDescriptionEn": "Live TV, global radio, movies, series, African & Arabic music, sports, and community.",
+    "shortDescriptionAr": "تلفزيون مباشر، إذاعات عالمية، أفلام ومسلسلات، موسيقى أفريقية وعربية، رياضة ومجتمع.",
+    "fullDescriptionEn": "ONE JUNUBI unites worldwide live television, international radio, cinema, series, South Sudanese, African, Arabic, Indian, and global music, football fixtures, news, and community updates in one bilingual English & Arabic platform. Features Continue Watching for on-demand media, Smart TV remote mode, offline directory browsing, and official links to partner broadcasters.",
+    "fullDescriptionAr": "تجمع منصة ONE JUNUBI البث التلفزيوني المباشر والإذاعات العالمية والسينما والمسلسلات وموسيقى جنوب السودان وأفريقيا والعالم العربي والهند وأخبار الرياضة والمجتمع في منصة واحدة ثنائية اللغة (العربية والإنجليزية).",
+    "contentRating": "Teen / 13+ (user-generated community posts & external third-party news/sports portals)",
+    "containsAds": "Owner-managed platform announcements & promotional banners (no third-party ad-tracker SDK bundled)",
+    "inAppPurchases": false
+  },
+  "permissionsAndDataSafety": {
+    "androidPermissions": [
+      "android.permission.INTERNET (streaming media & directory updates)",
+      "android.permission.WAKE_LOCK (continuous radio playback with screen locked)",
+      "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK (optional native audio service)"
+    ],
+    "iosCapabilities": [
+      "UIBackgroundModes: audio (continuous live radio playback when locked)"
+    ],
+    "dataCollected": [
+      "Email & username (optional, only if user creates an account)",
+      "Favorites, saved items, community posts/comments, and on-demand Continue Watching position",
+      "Contact form inquiries"
+    ],
+    "dataSoldToThirdParties": false,
+    "encryptedInTransit": true,
+    "accountDeletionAvailable": true,
+    "accountDeletionContact": "onejunubi.2020@gmail.com"
+  },
+  "productClassification": [
+    {
+      "target": "Web / Installable Browser App",
+      "type": "Progressive Web App (PWA)",
+      "status": "READY_TO_PUBLISH",
+      "note": "Compiled in dist/ with manifest.webmanifest and dist/sw.js. Not a native store app."
+    },
+    {
+      "target": "Google Play Store (Android)",
+      "type": "TWA or Capacitor Native Wrapper (.aab)",
+      "status": "AWAITING_DEVELOPER_ACCOUNT_AND_SIGNING",
+      "configPath": "store-release/android/twa-manifest.json"
+    },
+    {
+      "target": "Apple App Store (iPhone & iPad)",
+      "type": "Capacitor / WKWebView Native App (.ipa)",
+      "status": "AWAITING_DEVELOPER_ACCOUNT_XCODE_AND_REVIEW",
+      "configPath": "store-release/capacitor.config.json"
+    },
+    {
+      "target": "Microsoft Store (Windows 10/11)",
+      "type": "MSIX Packaged Web App",
+      "status": "AWAITING_PARTNER_CENTER_AND_SIGNING",
+      "configPath": "store-release/microsoft-store/msix-manifest-notes.json"
+    },
+    {
+      "target": "macOS",
+      "type": "Browser PWA / Optional Signed DMG",
+      "status": "AWAITING_APPLE_DEVELOPER_ID_SIGNING",
+      "note": "Installable via Chrome/Safari today; native signed .dmg/App Store package requires Apple Developer Program."
+    },
+    {
+      "target": "Android TV / Google TV",
+      "type": "Leanback Native Wrapper (.aab)",
+      "status": "AWAITING_DEVELOPER_ACCOUNT_AND_HARDWARE_QA",
+      "configPath": "store-release/capacitor.config.json"
+    },
+    {
+      "target": "Samsung Smart TV (Tizen)",
+      "type": "Tizen Web Package (.wgt)",
+      "status": "AWAITING_SAMSUNG_SELLER_OFFICE_AND_HARDWARE_QA",
+      "configPath": "store-release/samsung-tizen/config.xml"
+    },
+    {
+      "target": "LG Smart TV (webOS)",
+      "type": "webOS IPK Package (.ipk)",
+      "status": "AWAITING_LG_SELLER_LOUNGE_AND_HARDWARE_QA",
+      "configPath": "store-release/lg-webos/appinfo.json"
+    }
+  ]
+}
